@@ -33,10 +33,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Dokdo&family=Gaegu:wght@400;700&family=Jua&family=Gowun+Batang:wght@400;700&family=Gamja+Flower&family=Hi+Melody&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Dokdo&family=Gaegu:wght@400;700&family=Jua&family=Gowun+Batang:wght@400;700&family=Gamja+Flower&family=Hi+Melody&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overflow:hidden;background:#0d0f16;font-family:'Noto Sans KR',system-ui,sans-serif;color:#F4F1EA;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d0f16;font-family:'IBM Plex Sans KR','Noto Sans KR',system-ui,sans-serif;color:#F4F1EA;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   canvas#c{display:block;width:100vw;height:100vh;touch-action:none}
   button{font-family:inherit;cursor:pointer}
   button:focus-visible,input:focus-visible{outline:2px solid #FFC94D;outline-offset:2px}
@@ -313,6 +313,81 @@
   body.scope #top,body.scope #acts,body.scope #add,body.scope #joy,body.scope #hint,body.scope #bubble{visibility:hidden}
   #travelVeil{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .7s ease;background:#eef2f5}
   #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);padding:10px 16px;border-radius:18px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:30;white-space:nowrap}
+  /* ---------- 창가 문구류: the UI as paper things taped to the window ---------- */
+  :root{--paper:#ECEFE8;--paper-n:#DCDDD3;--ink:#1F2731;--pencil:#4E5864;--pad:#FFD95A;--rule:rgba(31,39,49,.12)}
+  body.night{--paper:var(--paper-n)}
+  #loc.glass{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:2px;color:var(--ink);padding:11px 16px 10px;transform:rotate(-1.2deg);box-shadow:0 1px 0 rgba(31,39,49,.08),0 6px 14px rgba(20,28,36,.24);position:relative;overflow:visible}
+  #loc::before{content:'';position:absolute;left:50%;top:-9px;width:54px;height:18px;margin-left:-27px;background:rgba(255,255,255,.62);transform:rotate(3deg);pointer-events:none}
+  #loc b{font-family:'Gowun Batang',serif;font-size:19px;line-height:1.2;letter-spacing:-.2px}
+  #loc small{font-size:13px;color:var(--pencil);margin-top:2px}
+  #loc>svg{stroke:var(--pencil)}
+  #topR{gap:0;background:var(--paper);border-radius:2px;box-shadow:0 6px 14px rgba(20,28,36,.24);margin-top:2px}
+  #topR>.iconbtn.glass{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;color:var(--ink);width:44px;height:44px}
+  #topR>.iconbtn.glass+.iconbtn.glass{border-left:1px solid var(--rule)}
+  @media (max-width:400px){ #topR .iconbtn{width:44px;height:44px} #loc{padding:10px 14px 9px} }
+  #menuPanel.glass{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:4px;box-shadow:0 12px 28px rgba(14,18,24,.32);top:52px}
+  #menuPanel .iconbtn,#menuPanel .iconbtn.glass{color:var(--ink);background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:15px;font-weight:500;height:48px;border-radius:4px}
+  #menuPanel .iconbtn:active{background:rgba(31,39,49,.07)}
+  #menuPanel .iconbtn.off{color:#6B7480}
+  #floor{position:fixed;left:0;right:0;bottom:0;height:300px;background:linear-gradient(to bottom,rgba(14,18,24,0),rgba(14,18,24,.5));pointer-events:none;transition:opacity .6s}
+  body.intro #floor,body.photo #floor,body.scope #floor{opacity:0}
+  #joy.glass{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:1.5px solid rgba(255,255,255,.45)}
+  #acts{align-items:center;bottom:calc(env(safe-area-inset-bottom) + 146px)}
+  .act.glass{width:auto;min-width:64px;height:48px;border-radius:24px;padding:0 14px;flex-direction:row;gap:6px;background:rgba(14,18,24,.3);backdrop-filter:none;-webkit-backdrop-filter:none;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:14px;font-weight:500}
+  #jumpBtn svg,#sitBtn svg{display:none}
+  .act.glass.on{background:rgba(255,217,90,.42)}
+  #petBtn.act.glass{background:var(--pad);color:#2A2410;border-color:transparent}
+  #add{width:172px;height:92px;padding:12px 14px;border-radius:0;background:var(--pad);color:#2A2410;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;font-size:17px;transform:rotate(-2deg);
+    box-shadow:2px 4px 0 #F3CD52,4px 8px 0 #E9C24A,0 14px 24px rgba(20,16,4,.3);right:calc(env(safe-area-inset-right) + 24px);bottom:calc(env(safe-area-inset-bottom) + 34px);transition:opacity .6s,transform .15s}
+  #add:active{transform:rotate(-2deg) translateY(2px);box-shadow:2px 3px 0 #F3CD52,3px 6px 0 #E9C24A,0 8px 16px rgba(20,16,4,.3)}
+  #emptyHint{left:50%;right:auto;top:40%;bottom:auto;transform:translate(-50%,-50%);width:184px;height:172px;max-width:none;padding:0 12px;box-sizing:border-box;border-radius:0;border:2px dashed rgba(255,255,255,.75);background:rgba(14,18,24,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;animation:none}
+  #emptyHint[hidden]{display:none}
+  #emptyHint b{font-family:'Nanum Pen Script',cursive;font-weight:400;font-size:30px;line-height:1.05;color:#fff}
+  #emptyHint small{font-size:13px;color:rgba(255,255,255,.9)}
+  #place button{height:44px;padding:0 16px;border-radius:22px}
+  #hint{font-size:14px}
+  #veilHint{font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.9)}
+  #composeScrim .sheet{background:var(--paper);color:var(--ink)}
+  #composeScrim .sheet h2{font-family:'Gowun Batang',serif;font-size:22px}
+  #composeScrim .close{background:transparent;color:var(--ink)}
+  #composeScrim .quota{background:transparent;color:var(--pencil);font-weight:500;font-size:13px;padding:0}
+  #composeScrim .swatches{gap:6px}
+  #composeScrim .swatches .sw{width:44px;height:44px;border-radius:0;border:0;background-clip:content-box;padding:7px}
+  #composeScrim .swatches .sw::after{display:none}
+  body.scope #emptyHint{display:none}
+  #composeScrim .swatches .sw.on{outline:2px solid var(--ink);outline-offset:-3px}
+  #composeScrim .seg{background:rgba(31,39,49,.07)}
+  #composeScrim .seg button{color:var(--pencil);font-weight:500}
+  #composeScrim .seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  #composeScrim .tbtn{background:rgba(31,39,49,.07);color:var(--ink);height:44px}
+  #composeScrim .ink{width:32px;height:32px;border-radius:16px}
+  #composeScrim .ink.on{border-color:#fff;box-shadow:0 0 0 2px var(--ink)}
+  #composeScrim .muted,#composeScrim #placeRow{color:var(--pencil);font-size:13px}
+  #composeScrim .fonts button{background:rgba(31,39,49,.07);color:var(--ink)}
+  #composeScrim .fonts button.on{border-color:var(--ink)}
+  #composeScrim .stks button{background:rgba(31,39,49,.07)}
+  #composeScrim .primary{background:var(--ink);color:#fff;border-radius:12px}
+  #composeScrim .primary:disabled{opacity:.45}
+  #composeScrim .legal{color:var(--pencil)}#composeScrim .legal a{color:var(--ink)}
+  #composeScrim button:focus-visible{outline-color:var(--ink)}
+  #zSeg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+  #zSeg button{flex:1;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:15px}
+  #zSeg button[aria-checked="true"]{background:#fff;color:#11161D;font-weight:600}
+  #scopeCtl .row button{flex:1;height:48px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;background:transparent;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+  #scopeCtl .row button[aria-pressed="true"]{background:rgba(255,255,255,.14);border-color:#fff}
+  #scopeCtl{gap:12px;max-width:520px;margin:0 auto}
+  #scopeClose{height:44px;padding:0 16px 0 12px;border:1.5px solid rgba(255,255,255,.35);border-radius:22px;background:rgba(255,255,255,.06);color:#fff;font-size:15px;display:flex;align-items:center;gap:6px}
+  #scopeCap{bottom:calc(env(safe-area-inset-bottom) + 150px);font-size:14px}
+  #scopeCap b{font-family:'Gowun Batang',serif;font-size:19px}
+  #scopeHint{font-size:14px}
+  #mineBtn i{font-size:11px}
+  #bubble small{font-size:12px}
+  .mine small{font-size:12.5px}
+  #menuPanel .hdb{font-size:12px}
+  a:focus-visible,button:focus-visible,[role=radio]:focus-visible,input:focus-visible{outline:3px solid #FFD95A;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
 </style>
 </head>
 <body class="intro">
@@ -320,7 +395,6 @@
 
 <div id="top">
   <button id="loc" class="glass" aria-label="다른 창으로 가기">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC94D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
     <span><b id="locName">수고했어 창</b><small id="locSub">노을 호숫가</small></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9C4B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:2px"><path d="M6 9l6 6 6-6"/></svg>
   </button>
   <div id="topR">
@@ -341,6 +415,7 @@
   </div>
 </div>
 
+<div id="floor" aria-hidden="true"></div>
 <div id="hint" class="glass"></div>
 <div id="cross"></div>
 <div id="joy" class="glass" aria-hidden="true"><div id="knob"></div></div>
@@ -348,8 +423,9 @@
 <div id="bubble" aria-live="polite"></div>
 <div id="scopeView" aria-hidden="true"><div class="ring"></div><div class="fringe"></div><p id="scopeHint"></p><p id="scopeCap"></p>
   <div id="scopeCtl">
-    <div class="row"><button id="zOut" class="glass">－</button><b id="zLbl">×50</b><button id="zIn" class="glass">＋</button><span class="sp"></span><button id="scopeFast" class="glass">▶ 하루</button><button id="scopeMonth" class="glass">◐ 한 달</button></div></div>
-  <button id="scopeClose" class="glass">✕ 눈 떼기</button></div>
+    <div id="zSeg" role="radiogroup" aria-label="배율"><button role="radio" aria-checked="true" data-z="0">×50</button><button role="radio" aria-checked="false" data-z="1">×150</button><button role="radio" aria-checked="false" data-z="2">×400 한반도</button></div>
+    <div class="row"><button id="scopeFast" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>하루를 빠르게</span></button><button id="scopeMonth" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>한 달을 빠르게</span></button></div></div>
+  <button id="scopeClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>눈 떼기</button></div>
 <div id="stam" aria-hidden="true"><i></i></div>
 <div id="acts">
   <button id="petBtn" class="glass act" aria-label="가까운 동물과 교감하기">
@@ -364,10 +440,10 @@
   </button>
 </div>
 <button id="add">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-  포스트잇 붙이기
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>
+  <span>포스트잇 붙이기</span>
 </button>
-<button id="emptyHint" class="glass" hidden>아직 아무도 붙이지 않은 창이에요<br><b>첫 포스트잇을 붙여볼까요?</b></button>
+<button id="emptyHint" hidden><b>첫 한 줄을<br>여기에</b><small>아직 아무도 붙이지 않았어요</small></button>
 <div id="place" class="glass"><span id="placeTxt">유리창을 눌러 붙일 자리를 골라요</span> <button id="placeCancel">취소</button></div>
 <div id="toast" class="glass"></div>
 <div id="countdown" aria-live="polite"></div>
@@ -437,7 +513,7 @@
       <button class="tbtn" id="delSel" style="display:none;flex-shrink:0">선택 지우기</button>
     </div>
     <div id="capRow">
-      <div class="seg" role="group" aria-label="보낼 곳"><button id="sendWin" class="on">창에 붙이기</button><button id="sendCap">✉️ 미래의 나에게</button></div>
+      <div class="seg" role="group" aria-label="보낼 곳"><button id="sendWin" class="on">창에 붙이기</button><button id="sendCap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>미래의 나에게</button></div>
       <div id="capWhen" class="seg" role="group" aria-label="도착할 때" style="display:none"><button data-open="week">일주일 뒤</button><button data-open="month" class="on">한 달 뒤</button><button data-open="newyear">새해 첫날</button></div>
       <p id="capHelp" class="muted" style="display:none;margin:0">그날이 올 때까지 나만 아는 봉인된 포스트잇이에요. 다른 사람에게는 보이지 않아요.</p>
     </div>
@@ -3029,15 +3105,15 @@ function scopeCaption(){
   cap.innerHTML = '38만 km 너머, 오늘은 '+earthShape(moonAge())+'예요<br><small style="opacity:.75">지금 한국은 '+whenKR(new Date().getUTCHours() + 9)+'이에요 · 빛이 닿는 쪽이 낮, 그림자 쪽엔 도시 불빛'+cl+'</small>';
 }
 function scopeZoom(i){
-  i = Math.max(0, Math.min(ZOOMS.length-1, i)); if(i === scopeLook.zoom) return; scopeLook.zoom = i; $('zLbl').textContent = ZOOMS[i].n;
+  i = Math.max(0, Math.min(ZOOMS.length-1, i)); if(i === scopeLook.zoom) return; scopeLook.zoom = i; zSegSync();
   if(i === 0){ scopeLook.tx = scopeLook.ty = 0; }
   scopeLook.korea = i === ZOOMS.length-1;    // the strongest lens finds Korea, if it is on our side
   scopeLook.target = 25 + Math.random()*50; bump('scope_zoom'+i);    // every new magnification needs focusing again
 }
 function openScope(){
   if(scopeOn || !earthMesh) return; scopeOn = true; bump('scope'); if(navigator.vibrate) try{ navigator.vibrate(10); }catch(_){}
-  scopeFast.on = scopeMonth.on = false; $('scopeFast').textContent = '▶ 하루'; $('scopeMonth').textContent = '◐ 한 달';
-  scopeLook.zoom = 0; scopeLook.z = 1; scopeLook.px = scopeLook.py = scopeLook.tx = scopeLook.ty = 0; scopeLook.korea = false; $('zLbl').textContent = ZOOMS[0].n;
+  scopeFast.on = scopeMonth.on = false; scopeBtnSync();
+  scopeLook.zoom = 0; scopeLook.z = 1; scopeLook.px = scopeLook.py = scopeLook.tx = scopeLook.ty = 0; scopeLook.korea = false; zSegSync(); void ZOOMS[0].n;
   scopeLook.target = 25 + Math.random()*50; scopeLook.focus = scopeLook.target + (Math.random() < 0.5 ? -1 : 1)*(22 + Math.random()*12);
   $('scopeHint').textContent = '끌어서 둘러보기 · 두 손가락으로 확대'; $('scopeHint').style.opacity = 1; setTimeout(function(){ $('scopeHint').style.opacity = 0; }, 3500);
   scopeCaption(); $('scopeView').classList.add('on'); document.body.classList.add('scope');
@@ -3046,14 +3122,18 @@ function closeScope(){ if(!scopeOn) return; scopeOn = false; scopeFast.on = scop
 $('scopeClose').addEventListener('click', function(e){ e.stopPropagation(); closeScope(); });
 document.addEventListener('keydown', function(e){ if(scopeOn && e.key === 'Escape') closeScope(); });
 $('scopeFast').addEventListener('click', function(e){ e.stopPropagation();
-  scopeFast.on = !scopeFast.on; scopeMonth.on = false; $('scopeMonth').textContent = '◐ 한 달';
+  scopeFast.on = !scopeFast.on; scopeMonth.on = false;
   var d = new Date(); scopeFast.h = d.getUTCHours() + d.getUTCMinutes()/60; if(scopeFast.on) bump('scope_fast');
-  this.textContent = scopeFast.on ? '■ 지금' : '▶ 하루'; scopeCaption(); });
+  scopeBtnSync(); scopeCaption(); });
 $('scopeMonth').addEventListener('click', function(e){ e.stopPropagation();
-  scopeMonth.on = !scopeMonth.on; scopeFast.on = false; $('scopeFast').textContent = '▶ 하루'; scopeMonth.d = 0; if(scopeMonth.on) bump('scope_month');
-  this.textContent = scopeMonth.on ? '■ 오늘' : '◐ 한 달'; scopeCaption(); });
-$('zIn').addEventListener('click', function(e){ e.stopPropagation(); scopeZoom(scopeLook.zoom + 1); });
-$('zOut').addEventListener('click', function(e){ e.stopPropagation(); scopeZoom(scopeLook.zoom - 1); });
+  scopeMonth.on = !scopeMonth.on; scopeFast.on = false; scopeMonth.d = 0; if(scopeMonth.on) bump('scope_month');
+  scopeBtnSync(); scopeCaption(); });
+$('zSeg').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); scopeZoom(+b.dataset.z); }); });
+function zSegSync(){ $('zSeg').querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-checked', +b.dataset.z === scopeLook.zoom ? 'true' : 'false'); }); }
+function scopeBtnSync(){
+  $('scopeFast').setAttribute('aria-pressed', scopeFast.on ? 'true' : 'false'); $('scopeFast').querySelector('span').textContent = scopeFast.on ? '지금 시각으로' : '하루를 빠르게';
+  $('scopeMonth').setAttribute('aria-pressed', scopeMonth.on ? 'true' : 'false'); $('scopeMonth').querySelector('span').textContent = scopeMonth.on ? '오늘로' : '한 달을 빠르게';
+}
 ['pointerdown','click'].forEach(function(ev){ $('scopeCtl').addEventListener(ev, function(e){ e.stopPropagation(); }); });
 // drag to look around the disk, pinch to change magnification
 (function(){
@@ -3571,7 +3651,7 @@ function build(){
   renderer.shadowMap.enabled = hq;
   world = new THREE.Group(); scene.add(world);
   WATER = cfg.peak ? -400 : -0.25; peakU = null;
-  computeGrade();
+  computeGrade(); document.body.classList.toggle('night', !!(grade.fixedNight || curPhase==='night'));
   renderer.toneMappingExposure = (cfg.exp||0.6)*grade.exp;
   scene.fog = new THREE.Fog(fogColor(), cfg.fogN2*(grade.fog||1), cfg.fogF2*(grade.fog||1));
   hemi = new THREE.HemisphereLight(tintC(lin(cfg.up, cfg.skyI*0.9)), tintC(lin(cfg.low, cfg.skyI*0.9)), grade.hemi); world.add(hemi);
