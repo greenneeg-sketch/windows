@@ -4151,7 +4151,7 @@ function lifeDays(h){ return Math.min(180, 30 + (h||0)*2); }
 function fromServer(row){
   var days = (Date.now() - new Date(row.created_at).getTime())/86400000;
   return { id:row.id, server:true, spot:(row.spot&&row.spot.length===6)?row.spot:undefined, place:row.place||undefined, c:row.c, x:row.x, y:row.y, r:row.r, strokes:row.strokes||[], texts:row.texts||[], h:row.hearts||0, cheers:row.cheers||{},
-           age:Math.min(1, Math.max(0, days/lifeDays(row.hearts))), left:Math.max(0, Math.ceil(lifeDays(row.hearts)-days)), mine: !!tokens()[row.id], sig: row.updated_at+'|'+row.hearts+'|'+JSON.stringify(row.cheers||{}) };
+           age:Math.min(row.pinned ? 0.6 : 1, Math.max(0, days/lifeDays(row.hearts))), left:row.pinned ? undefined : Math.max(0, Math.ceil(lifeDays(row.hearts)-days)), pinned:!!row.pinned, mine: !!tokens()[row.id], sig: row.updated_at+'|'+row.hearts+'|'+JSON.stringify(row.cheers||{}) };
 }
 var syncSig = '', syncing = false, syncGen = 0, syncAgain = false;
 // any change I make (post, move, edit, delete) bumps syncGen, so a fetch that started before it can't paint the old state back
@@ -4170,7 +4170,7 @@ $('careFromReader').addEventListener('click', function(){ openCare('혹시 이 �
 function syncRegion(force){
   if(syncing || !world) return; syncing = true;
   var region = cfg.id, gen = syncGen;
-  sbFetch('/rest/v1/notes?select=id,x,y,r,c,strokes,texts,hearts,cheers,place,spot,created_at,updated_at&region=eq.'+region+'&order=created_at.asc&limit=150')
+  sbFetch('/rest/v1/notes?select=id,x,y,r,c,strokes,texts,hearts,cheers,place,spot,pinned,created_at,updated_at&region=eq.'+region+'&order=created_at.asc&limit=150')
   .then(function(rows){
     syncing = false;
     if(gen !== syncGen || syncAgain){ syncAgain = false; syncRegion(true); return; }
@@ -5247,7 +5247,7 @@ function openMine(){
   var box = $('mineList'); box.innerHTML = ''; $('mineEmpty').hidden = true; $('mineDot').textContent = ''; $('mineBtn').classList.remove('dot');
   var ids = Object.keys(tokens()).filter(function(k){ return /^[0-9a-f-]{36}$/.test(k); });
   if(!ids.length){ $('mineEmpty').hidden = false; return; }
-  sbFetch('/rest/v1/notes?select=id,region,c,strokes,texts,hearts,created_at&id=in.('+ids.join(',')+')&order=created_at.desc').then(function(rows){
+  sbFetch('/rest/v1/notes?select=id,region,c,strokes,texts,hearts,pinned,created_at&id=in.('+ids.join(',')+')&order=created_at.desc').then(function(rows){
     rows = rows || []; if(!rows.length){ $('mineEmpty').hidden = false; return; }
     rows.forEach(function(r){
       var reg = regionById(r.region); if(!reg) return;
@@ -5255,7 +5255,7 @@ function openMine(){
       cv.width = cv.height = 160; try{ renderNote(cv.getContext('2d'), {c:r.c, strokes:r.strokes||[], texts:r.texts||[], age:0}, 160, {deco:false}); }catch(_){}
       var left = Math.max(0, Math.ceil(lifeDays(r.hearts) - (Date.now()-new Date(r.created_at).getTime())/86400000));
       sm.innerHTML = ''; sm.appendChild(document.createTextNode(reg.name+' 창')); sm.appendChild(document.createElement('br'));
-      var hb = document.createElement('b'); hb.textContent = '♥ '+(r.hearts||0); sm.appendChild(hb); sm.appendChild(document.createTextNode(' · '+left+'일 남음'));
+      var hb = document.createElement('b'); hb.textContent = '♥ '+(r.hearts||0); sm.appendChild(hb); sm.appendChild(document.createTextNode(r.pinned ? ' · 계속 붙어 있어요' : ' · '+left+'일 남음'));
       b.appendChild(cv); b.appendChild(sm); b.setAttribute('aria-label', reg.name+' 창에 붙인 포스트잇, 공감 '+(r.hearts||0));
       b.addEventListener('click', function(){ openNoteIn(reg, r.id); });
       box.appendChild(b); markSeen(r.id, r.hearts);
@@ -5347,7 +5347,7 @@ function fetchToday(){
 function fetchNews(){
   var ids = Object.keys(tokens()).filter(function(k){ return /^[0-9a-f-]{36}$/.test(k); });
   if(!ids.length) return;
-  sbFetch('/rest/v1/notes?select=id,region,c,texts,hearts,cheers,created_at&id=in.('+ids.join(',')+')').then(function(rows){
+  sbFetch('/rest/v1/notes?select=id,region,c,texts,hearts,cheers,pinned,created_at&id=in.('+ids.join(',')+')').then(function(rows){
     if(!rows) return;
     var seen=seenMap(), items=[], falling=[];
     rows.forEach(function(r){
@@ -5356,7 +5356,7 @@ function fetchNews(){
       if(r.hearts>before || ct>cb) items.push({id:r.id, region:r.region, c:r.c, add:Math.max(0, r.hearts-before), cadd:Math.max(0, ct-cb), text:(r.texts&&r.texts[0]&&r.texts[0].t)||''});
       markSeen(r.id, r.hearts); sc[r.id] = ct; store.set('sumgeul-seenc', sc);
       var left = Math.ceil(lifeDays(r.hearts) - (Date.now() - new Date(r.created_at).getTime())/864e5);
-      if(left > 0 && left <= 3) falling.push({id:r.id, region:r.region, c:r.c, left:left, text:(r.texts&&r.texts[0]&&r.texts[0].t)||''});
+      if(!r.pinned && left > 0 && left <= 3) falling.push({id:r.id, region:r.region, c:r.c, left:left, text:(r.texts&&r.texts[0]&&r.texts[0].t)||''});
     });
     items.sort(function(a,b){ return b.add-a.add; });
     if($('intro').style.display!=='none') showNews(items, falling);
